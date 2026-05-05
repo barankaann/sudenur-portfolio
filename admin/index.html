@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Sudenur Kocamekik</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">SK Admin</div>
+                <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#profil" class="menu-item">
+                    <i class="fas fa-user"></i> Profil
+                </a>
+                <a href="#sehrim" class="menu-item">
+                    <i class="fas fa-city"></i> Şehrim
+                </a>
+                <a href="#ilgi-alanlari" class="menu-item">
+                    <i class="fas fa-heart"></i> İlgi Alanları
+                </a>
+                <a href="#videolar" class="menu-item">
+                    <i class="fas fa-video"></i> Videolar
+                </a>
+                <a href="#iletisim" class="menu-item">
+                    <i class="fas fa-envelope"></i> İletişim
+                </a>
+                <a href="#mesajlar" class="menu-item">
+                    <i class="fas fa-inbox"></i> Mesajlar
+                </a>
+                <a href="../index.html" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Admin Paneli</h1>
+                <div class="user-info">
+                    <span>Hoş geldin, Sudenur</span>
+                    <img src="https://via.placeholder.com/40" alt="Profil">
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Dashboard -->
+                <section id="dashboard" class="section active">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #7c3aed, #2563eb);">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,234</h3>
+                                <p>Toplam Ziyaretçi</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #2563eb, #06b6d4);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>45</h3>
+                                <p>Yeni Mesaj</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>892</h3>
+                                <p>Beğeni</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                <i class="fas fa-share"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>156</h3>
+                                <p>Paylaşım</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <h3>Aylık Ziyaretçiler</h3>
+                            <canvas id="visitorsChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Sayfa İstatistikleri</h3>
+                            <canvas id="pagesChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profil Yönetimi -->
+                <section id="profil" class="section">
+                    <h2>Profil Yönetimi</h2>
+                    <div class="form-container">
+                        <form class="admin-form">
+                            <div class="form-group">
+                                <label>Ad ve Soyad</label>
+                                <input type="text" value="Sudenur Kocamekik">
+                            </div>
+                            <div class="form-group">
+                                <label>Şehir</label>
+                                <input type="text" value="Zonguldak">
+                            </div>
+                            <div class="form-group">
+                                <label>Biyografi</label>
+                                <textarea rows="4">Merhaba! Ben Sudenur Kocamekik, Zonguldak'ta yaşayan tutkulu bir kişiyim.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>E-posta</label>
+                                <input type="email" value="sudenur@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <input type="tel" value="+90 (XXX) XXX-XXXX">
+                            </div>
+                            <button type="submit" class="btn-save">Kaydet</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Şehrim Yönetimi -->
+                <section id="sehrim" class="section">
+                    <h2>Şehrim Bilgileri</h2>
+                    <div class="form-container">
+                        <form class="admin-form">
+                            <div class="form-group">
+                                <label>Şehir Adı</label>
+                                <input type="text" value="Zonguldak">
+                            </div>
+                            <div class="form-group">
+                                <label>Tanıtım Metni</label>
+                                <textarea rows="5">Zonguldak, Türkiye'nin Karadeniz bölgesinde yer alan güzel bir şehirdir...</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Nüfus</label>
+                                <input type="text" value="Yaklaşık 600.000">
+                            </div>
+                            <div class="form-group">
+                                <label>İklim</label>
+                                <input type="text" value="Karadeniz İklimi - Yağışlı ve Nemli">
+                            </div>
+                            <button type="submit" class="btn-save">Güncelle</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- İlgi Alanları Yönetimi -->
+                <section id="ilgi-alanlari" class="section">
+                    <h2>İlgi Alanları Yönetimi</h2>
+                    <div class="add-item-form">
+                        <form class="admin-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>İlgi Alanı Adı</label>
+                                    <input type="text" placeholder="Örn: Müzik">
+                                </div>
+                                <div class="form-group">
+                                    <label>İcon</label>
+                                    <input type="text" placeholder="Örn: fa-music">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Açıklama</label>
+                                <textarea placeholder="Bu ilgi alanı hakkında yazın..." rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn-add">+ Ekle</button>
+                        </form>
+                    </div>
+
+                    <div class="items-list">
+                        <h3>Mevcut İlgi Alanları</h3>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <h4>Müzik</h4>
+                                <p>Müzik bana ilham ve huzur veriyor.</p>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn-edit">Düzenle</button>
+                                <button class="btn-delete">Sil</button>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <h4>Kitap Okuma</h4>
+                                <p>Okumak, yeni dünyalar keşfetmeme yardımcı oluyor.</p>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn-edit">Düzenle</button>
+                                <button class="btn-delete">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Video Yönetimi -->
+                <section id="videolar" class="section">
+                    <h2>Video Yönetimi</h2>
+                    <div class="add-item-form">
+                        <form class="admin-form">
+                            <div class="form-group">
+                                <label>Video Başlığı</label>
+                                <input type="text" placeholder="Video başlığı">
+                            </div>
+                            <div class="form-group">
+                                <label>YouTube Video ID</label>
+                                <input type="text" placeholder="Örn: dQw4w9WgXcQ">
+                            </div>
+                            <div class="form-group">
+                                <label>Açıklama</label>
+                                <textarea placeholder="Video hakkında açıklama..." rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn-add">+ Video Ekle</button>
+                        </form>
+                    </div>
+
+                    <div class="videos-list">
+                        <h3>Mevcut Videolar</h3>
+                        <div class="video-item">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" style="width:100%; height:150px; border-radius:5px;"></iframe>
+                            <div class="video-info">
+                                <h4>YouTube Video 1</h4>
+                                <p>İlginç ve eğitici içerik</p>
+                                <div class="item-actions">
+                                    <button class="btn-edit">Düzenle</button>
+                                    <button class="btn-delete">Sil</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- İletişim Yönetimi -->
+                <section id="iletisim" class="section">
+                    <h2>İletişim Bilgileri</h2>
+                    <div class="form-container">
+                        <form class="admin-form">
+                            <div class="form-group">
+                                <label>E-posta</label>
+                                <input type="email" value="sudenur@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <input type="tel" value="+90 (XXX) XXX-XXXX">
+                            </div>
+                            <div class="form-group">
+                                <label>Adres</label>
+                                <input type="text" value="Zonguldak, Türkiye">
+                            </div>
+                            <h3 style="margin-top: 2rem;">Sosyal Medya Hesapları</h3>
+                            <div class="form-group">
+                                <label>Facebook</label>
+                                <input type="url" placeholder="Facebook profil URL">
+                            </div>
+                            <div class="form-group">
+                                <label>Instagram</label>
+                                <input type="url" placeholder="Instagram profil URL">
+                            </div>
+                            <div class="form-group">
+                                <label>Twitter</label>
+                                <input type="url" placeholder="Twitter profil URL">
+                            </div>
+                            <div class="form-group">
+                                <label>LinkedIn</label>
+                                <input type="url" placeholder="LinkedIn profil URL">
+                            </div>
+                            <button type="submit" class="btn-save">Kaydet</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Mesajlar -->
+                <section id="mesajlar" class="section">
+                    <h2>Gelen Mesajlar</h2>
+                    <div class="messages-list">
+                        <div class="message-item">
+                            <div class="message-header">
+                                <h4>Ahmet Yılmaz</h4>
+                                <span class="date">2 saat önce</span>
+                            </div>
+                            <p class="message-subject"><strong>Konu:</strong> Bilgi Talebi</p>
+                            <p class="message-content">Merhaba Sudenur, projeleriniz hakkında daha fazla bilgi almak istiyorum...</p>
+                            <div class="message-actions">
+                                <button class="btn-reply">Cevapla</button>
+                                <button class="btn-delete">Sil</button>
+                            </div>
+                        </div>
+                        <div class="message-item">
+                            <div class="message-header">
+                                <h4>Ayşe Kaya</h4>
+                                <span class="date">5 saat önce</span>
+                            </div>
+                            <p class="message-subject"><strong>Konu:</strong> İş Teklifi</p>
+                            <p class="message-content">Harika bir fırsat ile karşınıza gelmek istiyorum...</p>
+                            <div class="message-actions">
+                                <button class="btn-reply">Cevapla</button>
+                                <button class="btn-delete">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
